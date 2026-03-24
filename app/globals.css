@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root {
+  --font-geist: var(--font-geist);
+}
+
+body {
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+

@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum MediaType {
+  movie
+  tv
+}
+
+model Media {
+  id          Int       @id @default(autoincrement())
+  tmdbId      Int
+  imdbId      String?
+  type        MediaType
+  title       String
+  releaseDate DateTime  @db.Date
+  posterUrl   String?
+  rtScore     Int?
+  metacritic  Int?
+  ingestedAt  DateTime  @default(now())
+
+  @@unique([tmdbId, type])
+  @@index([type, releaseDate(sort: Desc)])
+}
